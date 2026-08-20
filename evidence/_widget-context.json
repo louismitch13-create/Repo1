@@ -1,0 +1,10 @@
+{
+  "hasWrap": true,
+  "dataHotelIds": "104420,104419,153870,209552",
+  "dataPkg": "6949",
+  "hasRezliveAjax": true,
+  "ajaxUrl": "https://www.es-sport.ae/wp-admin/admin-ajax.php",
+  "hasF1GoStep": true,
+  "cityId": "967",
+  "countryCode": "AE"
+}

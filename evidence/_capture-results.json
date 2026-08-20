@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.es-sport.ae/wp-content/plugins/adgp/",
+    "file": "adgp-directory-index.png",
+    "status": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "error": null
+  },
+  {
+    "url": "https://www.es-sport.ae/wp-content/plugins/es-booking/",
+    "file": "esbooking-directory-index.png",
+    "status": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "error": null
+  },
+  {
+    "url": "https://www.es-sport.ae/wp-content/plugins/es-booking/composer.lock",
+    "file": "composer-lock-exposed.png",
+    "status": null,
+    "contentType": null,
+    "error": "Error: page.goto: Download is starting"
+  },
+  {
+    "url": "https://www.es-sport.ae/wp-content/plugins/es-booking/debug-pdf.html",
+    "file": "debug-pdf-exposed.png",
+    "status": 200,
+    "contentType": "text/html",
+    "error": null
+  }
+]

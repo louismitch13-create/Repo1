@@ -1,0 +1,69 @@
+{
+  "product": "https://www.es-sport.ae/product/f1-abu-dhabi-hill-ticket/",
+  "widgetContext": {
+    "hasWrap": true,
+    "dataHotelIds": "104420,104419,153870,209552",
+    "dataPkg": "6949",
+    "hasRezliveAjax": true,
+    "ajaxUrl": "https://www.es-sport.ae/wp-admin/admin-ajax.php",
+    "hasF1GoStep": true,
+    "cityId": "967",
+    "countryCode": "AE"
+  },
+  "totalRequests": 179,
+  "browserRequestsToRezliveHost": [
+    {
+      "method": "GET",
+      "url": "https://images.rezlive.com/ae/967/153870/thumb.jpg",
+      "type": "image"
+    },
+    {
+      "method": "GET",
+      "url": "https://images.rezlive.com/ae/967/104419/thumb.jpg",
+      "type": "image"
+    },
+    {
+      "method": "GET",
+      "url": "https://images.rezlive.com/ae/967/104420/thumb.jpg",
+      "type": "image"
+    },
+    {
+      "method": "GET",
+      "url": "https://images.rezlive.com/ae/967/209552/thumb.jpg",
+      "type": "image"
+    }
+  ],
+  "adminAjaxResponses": [
+    {
+      "url": "https://www.es-sport.ae/wp-admin/admin-ajax.php",
+      "status": 200,
+      "method": "POST",
+      "postData": "action=rezlive_search_hotels&nonce=REDACTED&checkin=2026-12-03&checkout=2026-12-05&adults=2&children=0&rooms=1&rezlive_search_city_id=967&rezlive_search_country_code=AE&rezlive_loc_nonce=REDACTED&hotel_ratings%5B%5D=3&max_price=&search_currency=AED&rezlive_package_product_id=6949&rezlive_hotel_find_action=findhotelbyid&hotel_search_api=findhotelbyid&hotel_ids%5B%5D=104420&hotel_ids%5B%5D=104419&hotel_ids%5B%5D=153870&hotel_ids%5B%5D=209552&rezlive_search_hotel_ids=104420%2C104419%2C153870%2C209552"
+    },
+    {
+      "url": "https://images.rezlive.com/ae/967/104420/thumb.jpg",
+      "status": 200,
+      "method": "GET",
+      "postData": null
+    },
+    {
+      "url": "https://images.rezlive.com/ae/967/209552/thumb.jpg",
+      "status": 200,
+      "method": "GET",
+      "postData": null
+    },
+    {
+      "url": "https://images.rezlive.com/ae/967/153870/thumb.jpg",
+      "status": 200,
+      "method": "GET",
+      "postData": null
+    },
+    {
+      "url": "https://images.rezlive.com/ae/967/104419/thumb.jpg",
+      "status": 200,
+      "method": "GET",
+      "postData": null
+    }
+  ],
+  "adminAjaxRequestCount": 1
+}
