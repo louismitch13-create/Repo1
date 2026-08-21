@@ -37,6 +37,10 @@ diary/logs**, so foreign keys resolve as you load.
 Legend: **A** = built‑in export, **B** = read‑only page capture. "Screen" = where to trigger it.
 
 ### 2.1 Reference / lookup data (do first)
+> **Status: DONE.** These were captured read-only in the earlier session and are already seeded in
+> `schema/seeds.sql` (loads clean into MySQL 8). The table below records provenance; re-run only to
+> refresh. (`car_hire_ins_offer` and `holiday_text_message` were empty at capture time.)
+
 | Target table | Method | Screen / source |
 |---|---|---|
 | `agency` | B | Company Admin → Agency Setup (`agency.php`) list + each `agencyedit` |

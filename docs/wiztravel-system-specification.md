@@ -174,7 +174,7 @@ A **Holiday** = a customer booking (a.k.a. "File No"). It aggregates suppliers, 
 
 **Edit (`holidayedit.php?holidayno=` / `?holidayid=`)** — the composite booking screen. Header shows **Total Holiday Cost / Total Paid / Balance To Pay / Balance Due By**. Sub‑sections:
 
-- **Holiday details** (`f1submit` Update Holiday): `datebooked, holidaytypeid, sourceid, departuredate, bondingid, paxnum, welcomehome, countryid, orderno, destination, bdwks (balance‑due weeks), duration, bizhse (Business House Y/N), cancelledholiday (0/1/2)`; hidden `holidayid, customerid, holidayno`.
+- **Holiday details** (`f1submit` Update Holiday): `datebooked, holidaytypeid, sourceid, departuredate, bondingid, paxnum, welcomehome, countryid, orderno, destination, bdwks (balance‑due weeks), duration, bizhse (Business House Y/N), cancelledholiday`; hidden `holidayid, customerid, holidayno`. **`cancelledholiday` is a 3‑state field: `0` = No, `1` = Yes‑Autobalance, `2` = Yes‑Query** (confirmed — the two cancelled states differ in how the outstanding balance is handled).
 - **Suppliers on holiday** (`#hol-sup`; per‑row forms). Each row (entity **holidaysupplier**): `supplierid(→Supplier), bookingref, cost, confirmed(Y/N), ticketed(Y/N)`; **Update** (`f3submit`) / **Add** (`f2submit`); row **Delete** → `hsdelete.php` ⚠. Table: **Supplier | Booking Reference | Cost | Confirmed | Ticketed | Action | Delete**.
 - **Flights** (`#hol-flt`, `f4submit` Add). Entity **holidayflight**: `from, to, airline, flightno, flightdate, departuretime, arrivaltime, checkintime, class, baggage, seats, lnd, printorder`. Table cols: **From | To | AL | Flt No | Date | Dep | Arr | Chk in | Cl | Bags | Seats | LND | Pri**.
 - **Accommodation** (`#hol-accom`; per‑row). Entity **holidayaccommodation**: `accdestination, accname, accdate<ID>, accnights, accroom, accprintorder`; **Update** (`f7submit`) / **Add** (`f6submit`); Delete → `hadelete.php` ⚠.
@@ -226,7 +226,7 @@ A **Holiday** = a customer booking (a.k.a. "File No"). It aggregates suppliers, 
 **BSP list (`bsplist.php?column_name=bspdate`)** — **Select | Date | File No | Ticket No | Gross**.
 
 ### 5.7 Refunds
-**`refunds.php`** — `refundtypeid` (3 types), `holidayno`; **Submit** (`f1submit`) ⚠ (initiates a refund workflow — not executed).
+**`refunds.php`** — refund **to/from** a party: `refundtypeid` (**0** = Select, **1** = Supplier, **2** = Customer — confirmed), `holidayno`; **Submit** (`f1submit`) ⚠ initiates a refund workflow — **not executed**. The manual explicitly notes the refunds screen is *"to be updated"*, so treat this feature as evolving and **verify the current post‑submit workflow before modelling it**.
 
 ### 5.8 Suppliers
 

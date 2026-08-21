@@ -75,7 +75,7 @@ CREATE TABLE purchase_type (       -- legacy: BSP purchasetypeid
   name VARCHAR(60) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE refund_type (         -- legacy: refundtypeid
+CREATE TABLE refund_type (         -- legacy: refundtypeid (1=Supplier, 2=Customer = refund to/from party)
   id INT AUTO_INCREMENT PRIMARY KEY, legacy_id INT NULL UNIQUE,
   name VARCHAR(60) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -328,7 +328,7 @@ CREATE TABLE holiday (             -- legacy: holiday (holidayid == holidayno ==
   welcome_home TINYINT(1) NOT NULL DEFAULT 0,
   balance_due_weeks INT NULL,                    -- bdwks
   business_house TINYINT(1) NOT NULL DEFAULT 0,  -- bizhse (credit-account booking)
-  cancelled TINYINT NOT NULL DEFAULT 0,          -- cancelledholiday 0/1/2
+  cancelled TINYINT NOT NULL DEFAULT 0,          -- cancelledholiday: 0=No, 1=Yes-Autobalance, 2=Yes-Query
   other_details TEXT NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
