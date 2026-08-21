@@ -143,7 +143,9 @@ Notation: **Fields** are `name` (control type) — meaning. **⚠** marks a stat
 
 Search supports the SQL‑style **`%` wildcard** in the surname field (`%smith`, `sm%th`, `smith%`, or `%` alone for all), optionally narrowed by postcode. *"Always check first to avoid duplicate customers."* (vendor manual).
 
-**Results (`customerfound.php`)** *(POST‑only; not rendered in capture)* — a sortable/paged customer list linking to the customer record; new‑customer creation is initiated from here / `customerinfo.php`.
+**Results (`customerfound.php`)** — sortable/paged customer list (**confirmed by capture**). Columns: **Select | Surname | First Name | Company | Address Line 1 | Post Code | Home Phone**. Sort via `?column_name=` (surname, firstname, companyname, address1, postcode, homephone); page via `?start=`; the search terms (`surname, postcode, sid`) are preserved in the query string. The **Select** cell opens the customer record (`customerinfo.php?customerid=`); the page also has a **New Customer** link → `customeradd.php`.
+
+**New customer (`customeradd.php`)** — blank create form (**confirmed by capture**); same fields as `customerinfo.php` (surname, firstname, middlename, companyname, `titleid`, address1/2, town, county, postcode, homephone, mobilephone, workphone, email, letterstart, profile). Marketing opt-in flags (`mailpost/maile/mailtxt`) are set on the edit screen after creation. Submit creates the record; **Update Customer** thereafter.
 
 **Customer record (`customerinfo.php?customerid=`)** — the master customer screen. Fields:
 `surname, firstname, middlename, titleid(→Title), companyname, address1, address2, town, county, postcode, homephone, mobilephone, workphone, email, mailpost(Y/N), maile(Y/N), mailtxt(Y/N)` (marketing‑channel opt‑ins), `letterstart` (letter salutation), `profile` (textarea), hidden `cholidaytypeid`. Submit **Update Customer** (`f1submit`). Two embedded tables list the customer's holidays (**Select | File No | Departure Date | Destination | Cost**) — current and past.
@@ -208,7 +210,7 @@ A **Holiday** = a customer booking (a.k.a. "File No"). It aggregates suppliers, 
 
 **Receipts view (`moneyinview.php?holidayid=&printid=`)** — **Receipt No | Date | Supplier | Amount | Payment Type | Analysis | user | ATOL | Non ATOL**.
 
-**File history (`moneyinfilehistory.php?holidayno=` → `filehistory.php`)** — full financial picture of a file: totals (**Total Holiday Cost | Total Receipts | Total Gross Payments | Total Commission | Total VAT | Total Net**) + supplier costs, receipts, and payments tables. `f1submit` **Supplier Totals**.
+**File history (`moneyinfilehistory.php?holidayno=` → `filehistory.php`)** — full financial picture of a file: totals (**Total Holiday Cost | Total Receipts | Total Gross Payments | Total Commission | Total VAT | Total Net**) + supplier costs, receipts, and payments tables. `f1submit` **Supplier Totals** (confirmed: this generates a one‑page **PDF** summary; the on‑screen HTML history lives on `moneyinfilehistory.php`).
 
 ### 5.5 Money Out / Supplier Payments
 
@@ -356,7 +358,7 @@ Filters: `agencyid` (group), `startdate, enddate`. (Several buttons unlabeled/sp
 
 ## 11. Complete endpoint inventory
 
-**Captured (read‑only) — page types (55):** `index.php, mainmenu.php, cookiepolicy.php, customerfind.php, customerinfo.php, customercrm.php, customerdp.php, enquiryadd.php, enquiryfind.php, enquiryfindcustomer.php, holidayfind.php, holidayadd.php, holidayedit.php, holidayeditids.php, holidaycomm.php, holidaysupplierdateedit.php, holidayatolcert.php, holidayapiinfo.php, holidaycarhire.php, holidaychklist.php, holidaynotes.php, holidayreports.php, htfulledit.php, moneyinadd.php, moneyinview.php, moneyinfilehistory.php, moneyoutadd.php, moneyoutadddiscounts.php, moneyoutmp.php, moneyoutbsp.php, bsp.php, bsplist.php, refunds.php, suppliers.php, suppliersv.php, supplieradd.php, supplieredit.php, supplierview.php, diarylist.php, diarylistuser.php, diarylistcompleted.php, diaryadd.php, diaryedit.php, dailyreports.php, branchreports.php, groupreports.php, businesshouse.php, mailshot.php, groupmailshot.php, managementadmin.php, bespokequeries.php, printlog.php, mtdbranch.php, mtdgroup.php, companyadmin.php`.
+**Captured (read‑only) — page types (57):** `index.php, mainmenu.php, cookiepolicy.php, customerfind.php, customerfound.php, customeradd.php, customerinfo.php, customercrm.php, customerdp.php, enquiryadd.php, enquiryfind.php, enquiryfindcustomer.php, holidayfind.php, holidayadd.php, holidayedit.php, holidayeditids.php, holidaycomm.php, holidaysupplierdateedit.php, holidayatolcert.php, holidayapiinfo.php, holidaycarhire.php, holidaychklist.php, holidaynotes.php, holidayreports.php, htfulledit.php, moneyinadd.php, moneyinview.php, moneyinfilehistory.php, moneyoutadd.php, moneyoutadddiscounts.php, moneyoutmp.php, moneyoutbsp.php, bsp.php, bsplist.php, refunds.php, suppliers.php, suppliersv.php, supplieradd.php, supplieredit.php, supplierview.php, diarylist.php, diarylistuser.php, diarylistcompleted.php, diaryadd.php, diaryedit.php, dailyreports.php, branchreports.php, groupreports.php, businesshouse.php, mailshot.php, groupmailshot.php, managementadmin.php, bespokequeries.php, printlog.php, mtdbranch.php, mtdgroup.php, companyadmin.php`.
 
 **System Admin (Company Admin) reference editors:** `agency.php, user.php(+useradd/useredit), level.php(+leveladd/leveledit), userlog.php, moneyinanalysis.php, moneyoutanalysis.php, source.php, title.php, letter.php, airline.php, airport.php, bspcategory.php, carhireinsoffer.php, cartype.php, globaldefaults.php, holidaytype.php, transactionlog.php(+transactionloglist.php), letterhead.php, customeragencychange.php, country.php, crm.php, holidaytextmessages.php` (+ **Backup** `f19` — not exercised).
 
@@ -364,7 +366,7 @@ Filters: `agencyid` (group), `startdate, enddate`. (Several buttons unlabeled/sp
 
 **Identified but deliberately NOT executed (state‑changing/⚠):** `hsdelete.php, hadelete.php, htdelete.php, suppliercontactsdelete.php, diarydeletecompleted.php, logoff.php, logofflogin.php`, all report/document generators, `mailshot`/`groupmailshot` sends, `moneyout*`/`refunds` processing, `userlog.php` **Delete Log**, Company Admin **Backup**.
 
-**POST‑only result pages (structure inferred, not rendered):** `customerfound.php, enquiryfindsurname.php, filehistory.php`.
+**POST‑only result pages:** `customerfound.php` (**captured** — see §5.1), `filehistory.php` (**captured** — returns a PDF), `enquiryfindsurname.php` (enquiry‑by‑surname results — structure inferred, not rendered). Customer create confirmed at `customeradd.php`.
 
 ---
 
@@ -382,7 +384,7 @@ This spec is complete for **UI, navigation, fields, workflows, reference data an
 - the **PHP source** (webroot), and
 - a **`mysqldump --no-data`** (schema) plus a small sanitised sample.
 
-Those two artefacts, cross‑checked against this document, let us rebuild byte‑for‑byte. Items specifically marked *not rendered/executed* above (`customerfound.php`, `filehistory.php`, refund/mailshot/payment processing, Backup, delete endpoints) are the main areas where the source dump fills gaps this read‑only capture intentionally left untouched.
+Items previously marked *not rendered* are now largely captured (`customerfound.php`, `customeradd.php`, `filehistory.php` — see §5.1/§5.4). Since the vendor controls the host and will **not** provide source or a DB dump (confirmed), the rebuild proceeds **clean‑room** from this behavioural spec + the vendor user manual (§14) + authorised data exports (`docs/data-migration-plan.md`), targeting **functional equivalence** rather than byte‑for‑byte. The only remaining low‑footprint samples still worth collecting (they refine formatting, not the model): the enquiry‑by‑surname results (`enquiryfindsurname.php`), the refund workflow screens, one mailshot output file (XLS/TXT), and one sample of each key document/report **PDF** — all deliberately left untouched here to avoid print‑/transaction‑log writes.
 
 ---
 
