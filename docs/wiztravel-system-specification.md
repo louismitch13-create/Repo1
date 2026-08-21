@@ -141,6 +141,8 @@ Notation: **Fields** are `name` (control type) — meaning. **⚠** marks a stat
 - **Find Enquiry** by surname → `enquiryfindsurname.php` (hidden `column_name=enquiryno`).
 - **Find Last** (`sid=4`) → most recently used customer.
 
+Search supports the SQL‑style **`%` wildcard** in the surname field (`%smith`, `sm%th`, `smith%`, or `%` alone for all), optionally narrowed by postcode. *"Always check first to avoid duplicate customers."* (vendor manual).
+
 **Results (`customerfound.php`)** *(POST‑only; not rendered in capture)* — a sortable/paged customer list linking to the customer record; new‑customer creation is initiated from here / `customerinfo.php`.
 
 **Customer record (`customerinfo.php?customerid=`)** — the master customer screen. Fields:
@@ -210,7 +212,7 @@ A **Holiday** = a customer booking (a.k.a. "File No"). It aggregates suppliers, 
 
 ### 5.5 Money Out / Supplier Payments
 
-**Standard payment (`moneyoutadd.php`)** — entity **moneyout**: `moneyoutdate, supplierid, chequeno, moneyoutanalysisid(→MoneyOutAnalysis), payouttypeid(→PayoutType)`; **Continue** (`f1submit`) leads to allocation against holiday supplier lines.
+**Standard payment (`moneyoutadd.php`)** — entity **moneyout**: `moneyoutdate, supplierid, chequeno, moneyoutanalysisid(→MoneyOutAnalysis), payouttypeid(→PayoutType)`; **Continue** (`f1submit`) leads to allocation against holiday supplier lines. **Payment flow (from manual):** *Continue* → amend Gross/Commission/VAT and tick the supplier rows to pay → **Calculate** → review net‑to‑supplier → optional **Remittance** (must be printed *before* paying) → **Pay Now** commits the payout ⚠. An in‑page **Back** button preserves entered data (the browser back button does not).
 **With discounts (`moneyoutadddiscounts.php`)** — same as above with discount handling.
 **Manual/misc payment (`moneyoutmp.php`)** — `moneyoutdate, chequeno, holidayno, gross, commission, vat, supplierid, vatinput, payouttypeid, moneyoutanalysisid, vattypeid`.
 **BSP payment run (`moneyoutbsp.php`)** — pay BSP for a date range: `startdate, enddate, supplierid, payouttypeid, paydate, moneyoutanalysisid`; **Pay BSP** ⚠.
@@ -256,7 +258,7 @@ Quick file lookups by `holidayno`: **Receipts**, **Payments**, **File History**.
 A power‑user screen (reached from Group Reports) with a single `querysyntax` textarea labelled **"SQL Code"** and **Submit** — i.e. it **executes arbitrary SQL** against the database. **Do not reproduce as‑is.** If a "custom report" capability is needed in the rebuild, implement a safe, allow‑listed query builder or saved parameterised reports, never raw SQL execution from the browser.
 
 ### 5.15 Mailshot (`mailshot.php`) & Group Mailshot (`groupmailshot.php`)  ⚠ sends email
-Audience‑builder for marketing campaigns. Filters: `reporttypeid`, `startdate, enddate, costpp, holidaytypeid, supplierid, countryid, crmcategoryid`. Segments: All Customers; Booked Between (Cost pp / Holiday Type / Supplier / Country); Departed Between (Cost pp / Holiday Type / Supplier); CRM; Enquired not Booked. Respects the DP/GDPR consent flags (§5.1). **Not executed** during capture.
+Audience‑builder for marketing campaigns. Filters: `reporttypeid`, `startdate, enddate, costpp, holidaytypeid, supplierid, countryid, crmcategoryid`. **Output format = `reporttypeid`:** **1 = PDF** (address labels), **2 = XLS** (names, addresses, emails), **3 = TXT** (email addresses formatted for "Eshot"), plus a 4th option (unconfirmed). Segments: All Customers; Booked Between (Cost pp / Holiday Type / Supplier / Country); Departed Between (Cost pp / Holiday Type / Supplier); CRM; Enquired not Booked. Respects the DP/GDPR consent flags (§5.1). **Not executed** during capture.
 
 ---
 
@@ -384,4 +386,39 @@ Those two artefacts, cross‑checked against this document, let us rebuild byte�
 
 ---
 
+## 14. Appendix A — Vendor user manual (v1.0, Sept 2014): confirmed behaviour
+
+Cross‑checked against the official **WIZ Travel System User Manual** (29 pp., publicly linked from the footer). Confirmations and additions beyond the UI capture:
+
+- **System is SaaS/concurrent‑licensed.** *"All information is stored remotely… You pay for use on the basis of the number of people using the system at the same time. There are a limited number of people who can use the system at any one time."* This confirms the single‑session/seat model and why logging off matters. (For our rebuild, seat‑limiting is optional.)
+- **Session timeout, no auto‑logoff.** *"If you are logged on and not using the system for a period, the system will close your session, but this will not log you off automatically."* Matches `refreshsession.php` keep‑alive.
+- **Explicit save model.** *"When you make a change or enter new information the system does not automatically update… press the add or update button on each page."* Confirms every sub‑form persists independently.
+- **Three areas** — Front Office (customer‑facing bookings/receipts/file admin), Back Office (supplier payments, reports, marketing), System Admin (head‑office parameters, access‑restricted). Matches §4 grouping.
+- **Customer search** — `%` wildcard (see §5.1); always search before creating to avoid duplicates.
+- **Add‑holiday field guidance** — Duration = *nights* for foreign / *days* for UK; Holiday Type drives marketing/mailshot categorisation; Source tracks lead origin (website/recommendation/advertising); Order No is for Business Accounts.
+- **Bonding logic (important domain rule).** Bonding = *how you (the agent) are financially protecting the booking*. If reselling a bonded supplier's package under ABTA, leave bonding = **ABTA**. If you package it under **your own ATOL**, choose **Package**, **Flight‑Plus**, or **Flight‑only** accordingly; on the ATOL certificate screen you then flag which elements/suppliers are ATOL‑protected. (Drives `bondingid` + the ATOL certificate in §5.3.)
+- **"One line at a time" constraint.** Each supplier/flight/accommodation/traveller row must be added individually (press **Add** per line) — a UX quirk we can improve in the rebuild.
+- **Confirmed/Ticketed default to No** and, until set to Yes, the booking appears on the *awaiting confirmation* / *awaiting ticket* lists in Daily Reports.
+- **Traveller reuse ("Find Traveller Info").** For repeat travellers, the system finds people with the same surname and copies stored passport/API details into the new booking — with a reminder to re‑verify. Implies traveller/passenger details are reusable across bookings (consider a shared `person` record in the rebuild).
+- **API info screen is read‑only** (view/copy‑paste to send suppliers) — matches §5.3.
+- **Money In flow** — select supplier line, amount, payment type, analysis → **Add** (multiple lines allowed); generate **ATOL/Non‑ATOL receipt**; a panel shows outstanding per supplier.
+- **Money Out flow** — see the expanded §5.5 (*Continue → Calculate → Remittance → Pay Now*); the discount button pays off file discounts the same way; a link opens commission amendment in a new tab.
+- **BSP** — enter all fields down to (not including) Comm Value and Net Payable, click **Calculate** (fills those two), then **Submit**; used to reconcile IATA tickets.
+- **Refunds** — manual states the refunds screen is *"to be updated"* (i.e. an evolving/partly‑built feature — verify current behaviour before porting).
+- **Diary** — outstanding + completed task lists; add new task; view completed.
+- **Management Admin** — amend receipts and supplier payments, and view a file's financial history (receipts edit → reprint receipt; supplier‑payments edit → delete record).
+- **Transaction log (audit).** *"Data is automatically recorded for each receipt and supplier transaction… to prove exactly what was done and when."* Records **date/time, user, add/update/delete, type (Receipt/Payment), details** per file — a built‑in audit trail to replicate (§6.5).
+- **Documents/letters** — the Documents screen generates letters/forms for customer or supplier; letterheads configurable (Standard / Logo / None + top margin) via `letterhead.php` and `globaldefaults.php`.
+- **MTD / Sage setup (integration prerequisites).** Before MTD exports work: in **Agency Setup** add the Sage reference fields per agency; in **Suppliers** set each supplier's **Account Ref** and set **Travel Insurance Co = Yes** where applicable; then **Branch Reports → MTD Downloads** with a date range produces **Sage Receipts / Sage Payments** files. (Explains `accountref`, `travelinsurance`, and the agency Sage fields in §6.) Vendor notes only Sage was implemented first (QuickBooks buttons exist per capture).
+- **Customer Agency Change** — a customer (even with bookings) can be reassigned to a different agency (§5, System Admin).
+
+> **Net effect:** the manual corroborates the captured model and adds domain rules (bonding, awaiting‑lists, traveller reuse, audit log, MTD setup) — with **no contradictions**. Combined with data exports and sample documents (Track 2), this is sufficient for a faithful clean‑room rebuild without the vendor's source.
+
+---
+
+*Manual: "WIZ Travel System User Manual", Version 1.0, issued September 2014.*
+
+---
+
 *Captured read‑only on 2026‑08‑21 from `https://exdubaed.wiztravel.co.uk/`. No data on the WizTravel system was created, modified, deleted, emailed, paid or refunded during this capture.*
+
