@@ -143,6 +143,7 @@ CREATE TABLE agency (              -- legacy: agency (agencyid) — tenant/branc
   id            INT AUTO_INCREMENT PRIMARY KEY,
   legacy_id     INT NULL UNIQUE,
   name          VARCHAR(160) NOT NULL,
+  trading_name  VARCHAR(160) NULL,               -- e.g. "ES Sport" (was mis-stored in address1 as "T/a Es Sport")
   currency_code CHAR(3) NOT NULL DEFAULT 'AED',   -- legacy: identifier
   phone VARCHAR(40) NULL, fax VARCHAR(40) NULL, email VARCHAR(160) NULL, website VARCHAR(160) NULL,
   address1      VARCHAR(120) NULL, address2 VARCHAR(120) NULL,

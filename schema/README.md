@@ -7,14 +7,17 @@ user manual. Contains **no vendor code**.
 ## Files
 - `wiztravel_schema.sql` — 47-table schema (MySQL 8 / InnoDB, utf8mb4; Postgres notes inline).
   Every table carries `legacy_id` = the original WizTravel id, so migration is idempotent.
-- `seeds.sql` — live reference/lookup data captured read-only from the System Admin editors and
-  `<select>` lists (source, title, holiday types, CRM categories, 248 countries, 412 airlines,
-  ~4,000 airports, payment/payout/VAT/bonding/analysis types). Also includes the **full permission
-  matrix** (5 levels with their `can_*` flags), **20 users** mapped to level + home agency, and both
-  **agencies with complete company + Sage/MTD fields**. User rows seed with a disabled
-  `password_hash` placeholder (`!disabled!`) — set real passwords on first login/reset.
-  Ordering: lookups → agency → permission_level → app_user (FK subqueries resolve by `legacy_id`).
-  **Load after the schema.**
+- `seeds.sql` — live reference/lookup data captured read-only (UTF-8). **23 tables populated,
+  4,882 rows.** Lookups (source, title, holiday types, CRM categories, 248 countries, 412 airlines,
+  ~4,000 airports, pay-in/payout/VAT/bonding/analysis/purchase/refund types), the full permission
+  matrix (5 levels), 20 users mapped to level + home agency, both agencies (with `trading_name`,
+  UAE country, corrected `ES Sport` branding, and Sage/MTD fields), **`global_settings`** (VAT 5%,
+  balance-due 52 wks, conf/tickets due 14 days, receipt/invoice ATOL wording) and **`letterhead`**
+  (9 rows). `letter_template` has 25 rows; 7 carry verbatim bodies (letters/disclaimers) from
+  `docs/document-templates.md`, the rest are title-only computed documents. User rows use a disabled
+  `password_hash` placeholder (`!disabled!`). Casing is faithful to source (see spec §7 casing note).
+  Ordering: lookups → agency → permission_level → app_user → global_settings → letterhead →
+  letter_template (FK subqueries resolve by `legacy_id`). **Load after the schema.**
 
 ## Load locally (MySQL 8)
 ```bash

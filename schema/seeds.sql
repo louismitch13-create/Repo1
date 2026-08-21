@@ -1,5 +1,8 @@
--- Auto-generated reference-data seeds (from authorised read-only capture).
--- Load AFTER wiztravel_schema.sql.  Values are the live lookup lists.
+-- Auto-generated reference-data seeds for the WizTravel rebuild.
+-- Source: authorised read-only capture (System Admin editors + <select> lists).
+-- Casing is FAITHFUL to the live vendor data (some acronyms are stored flattened,
+--   e.g. 'Ufc','Nba','Uefa Champions League' — this is how the source system holds them).
+-- Encoding: UTF-8. Load AFTER schema/wiztravel_schema.sql.
 SET NAMES utf8mb4;
 
 -- source (14)
@@ -110,7 +113,7 @@ INSERT INTO crm_category (legacy_id,name) VALUES
   (30,'Usa'),
   (33,'Vip Corporate');
 
--- country (248) [from holidayadd.php__customerid=13.html select countryid]
+-- country (248) [from holidayadd.php__customerid=13.html]
 INSERT INTO country (legacy_id,name) VALUES
   (1,'Afghanistan'),
   (2,'Albania'),
@@ -165,10 +168,10 @@ INSERT INTO country (legacy_id,name) VALUES
   (51,'Congo, Democratic Republic of'),
   (52,'Cook Islands'),
   (53,'Costa Rica'),
-  (54,'CÃ´te d''Ivoire'),
+  (54,'Côte d''Ivoire'),
   (55,'Croatia'),
   (56,'Cuba'),
-  (57,'CuraÃ§ao'),
+  (57,'Curaçao'),
   (58,'Cyprus'),
   (59,'Czech Republic'),
   (60,'Denmark'),
@@ -288,11 +291,11 @@ INSERT INTO country (legacy_id,name) VALUES
   (174,'Portugal'),
   (175,'Puerto Rico'),
   (176,'Qatar'),
-  (177,'RÃ©union'),
+  (177,'Réunion'),
   (178,'Romania'),
   (179,'Russian Federation'),
   (180,'Rwanda'),
-  (181,'Saint BarthÃ©lemy'),
+  (181,'Saint Barthélemy'),
   (182,'Saint Helena'),
   (183,'Saint Kitts and Nevis'),
   (184,'Saint Lucia'),
@@ -395,34 +398,6 @@ INSERT INTO money_out_analysis (legacy_id,name) VALUES
   (3,'Credit Card'),
   (5,'Credit Note'),
   (4,'Exchange House');
-
--- letter_template (25)
-INSERT INTO letter_template (legacy_id,title) VALUES
-  (23,'Balance Reminder'),
-  (9,'Booking Authorisation'),
-  (22,'Cancellation'),
-  (6,'Car Hire Voucher'),
-  (13,'Confirmation Overseas'),
-  (14,'Confirmation Overseas Paid'),
-  (15,'Confirmation Uk'),
-  (16,'Confirmation Uk Paid'),
-  (1,'Confirmation/invoice'),
-  (2,'Credit Note'),
-  (21,'Customer Complaint'),
-  (4,'File Front'),
-  (24,'Final Demand'),
-  (7,'Hotel Voucher'),
-  (10,'Insurance Disclaimer'),
-  (12,'Itinerary'),
-  (25,'Letterhead'),
-  (20,'Operator Changed'),
-  (5,'Self Billing Invoice'),
-  (3,'Statement'),
-  (18,'Tickets Posted'),
-  (17,'Tickets Ready'),
-  (8,'TOD'),
-  (11,'USA Disclaimer'),
-  (19,'Welcome Home');
 
 -- airline (412)
 INSERT INTO airline (legacy_id,code,name) VALUES
@@ -4841,10 +4816,7 @@ INSERT INTO airport (legacy_id,code,name) VALUES
   (3987,'ZYL','SYLHET'),
   (3988,'ZZU','MZUZU');
 
-
-
-
--- pay_in_type (12) [from moneyinadd.php__holidayid=19&i_mi=1.html select payintypeid]
+-- pay_in_type (12) [from moneyinadd.php__holidayid=19&i_mi=1.html]
 INSERT INTO pay_in_type (legacy_id,name) VALUES
   (6,'AMEX'),
   (5,'BACS'),
@@ -4859,7 +4831,7 @@ INSERT INTO pay_in_type (legacy_id,name) VALUES
   (12,'Int Transfer'),
   (10,'Tokens');
 
--- payout_type (14) [from moneyoutadd.php.html select payouttypeid]
+-- payout_type (14) [from moneyoutadd.php.html]
 INSERT INTO payout_type (legacy_id,name) VALUES
   (6,'ACAS'),
   (1,'Account'),
@@ -4876,13 +4848,13 @@ INSERT INTO payout_type (legacy_id,name) VALUES
   (11,'SPS'),
   (10,'Tokens');
 
--- vat_type (3) [from moneyoutmp.php.html select vattypeid]
+-- vat_type (3) [from moneyoutmp.php.html]
 INSERT INTO vat_type (legacy_id,name) VALUES
   (1,'Standard'),
   (2,'Zero'),
   (3,'Exempt');
 
--- bonding (7) [from holidayadd.php__customerid=13.html select bondingid]
+-- bonding (7) [from holidayadd.php__customerid=13.html]
 INSERT INTO bonding (legacy_id,name) VALUES
   (1,'ABTA / TTA'),
   (2,'Package Single'),
@@ -4892,21 +4864,21 @@ INSERT INTO bonding (legacy_id,name) VALUES
   (6,'N/A'),
   (7,'Non Flight Package');
 
--- purchase_type (4) [from bsp.php.html select purchasetypeid]
+-- purchase_type (4) [from bsp.php.html]
 INSERT INTO purchase_type (legacy_id,name) VALUES
   (1,'Purchase Cash'),
   (2,'Purchase CC Direct'),
   (3,'Refund Cash'),
   (4,'Refund CC Direct');
 
--- refund_type (2) [from refunds.php.html select refundtypeid]
+-- refund_type (2) [from refunds.php.html]
 INSERT INTO refund_type (legacy_id,name) VALUES
   (1,'Supplier'),
   (2,'Customer');
 
--- agency (2) — full company + Sage/MTD fields
-INSERT INTO agency (legacy_id,name,phone,fax,email,website,address1,address2,town,county,postcode,country,vat_no,bonding_no,atol_no,atol_name,text_name,caa_cert_email,receipt_acc_ref,receipt_nominal_code,receipt_tax_code,payment_nominal_code,payment_tax_code,payment_ins_code,comm_account_ref,comm_sup_nominal,comm_ins_nominal,comm_mup_nominal,receipt_footer,currency_code) VALUES
-  (1,'Expat Sport Tourism FZCO','+971 4 435 6612','','info@ES-Sport.ae','www.ES-Sport.ae','T/a Es Sport','1807 Indigo Icon,','Cluster F, Jumeirah','Lake Towers, Dubai','','U A E','100477813800003','','','Es Sport','','','','','','','','','','','','','Terms and Conditions:
+-- agency (2) — trading_name split out; country normalised to UAE; text_name 'ES Sport'
+INSERT INTO agency (legacy_id,name,trading_name,phone,fax,email,website,address1,address2,town,county,postcode,country,vat_no,bonding_no,atol_no,atol_name,text_name,caa_cert_email,receipt_acc_ref,receipt_nominal_code,receipt_tax_code,payment_nominal_code,payment_tax_code,payment_ins_code,comm_account_ref,comm_sup_nominal,comm_ins_nominal,comm_mup_nominal,receipt_footer,currency_code) VALUES
+  (1,'Expat Sport Tourism FZCO','ES Sport','+971 4 435 6612','','info@ES-Sport.ae','www.ES-Sport.ae','','1807 Indigo Icon,','Cluster F, Jumeirah','Lake Towers, Dubai','','UAE','100477813800003','','','ES Sport','ES Sport','','','','','','','','','','','','Terms and Conditions:
 1. Please ensure that all details on the above confirmation are correct. Any changes/ amendments may incur additional charges. 
 2. Please mention our invoice number when remitting the money to the bank account stated below. 
 3. Payments must be received in full. All bank payment, currency exchange control or any charges incurred in connection with any payment are the sole responsibility of, and be borne by, the customer. 
@@ -4924,9 +4896,9 @@ Address: Dubai, United Arab Emirates
 
 ES Sport is the new trading name of Expat Sport Tourism DMCC, Dubai and Expat Sport Organisation and Event Management LLC,
 Abu Dhabi.','AED'),
-  (2,'Expat Sport Organization and Event Management LLC','','','','','C40-P1-0160 Twofour54','Yas Creative Hub','','Abu Dhabi','.','Uae','','','','','','','','','','','','','','','','','','AED');
+  (2,'Expat Sport Organization and Event Management LLC','','','','','','C40-P1-0160 Twofour54','Yas Creative Hub','','Abu Dhabi','.','UAE','','','','','','','','','','','','','','','','','','AED');
 
--- permission_level (5) — btn1..16 + btn_r + btnholidayids Yes/No matrix
+-- permission_level (5)
 INSERT INTO permission_level (legacy_id,name,can_customers,can_holidays,can_suppliers_view,can_supplier_payments,can_mailshot,can_bsp,can_refunds,can_daily_reports,can_management_admin,can_business_house,can_branch_reports,can_company_admin,can_suppliers_admin,can_group_reports,can_diary,can_group_mailshot,can_reports_extra,can_reassign_holiday_ids) VALUES
   (2,'Roaming Admin',1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1),
   (3,'Local Admin',1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1),
@@ -4934,7 +4906,7 @@ INSERT INTO permission_level (legacy_id,name,can_customers,can_holidays,can_supp
   (5,'Roaming User',1,1,1,0,1,0,0,1,0,1,1,0,0,0,1,0,1,1),
   (6,'Alan Level',1,1,1,0,1,1,0,1,1,1,1,0,0,1,1,1,1,0);
 
--- app_user (20) — password disabled; level_id/agency_id via legacy_id
+-- app_user (20) — password disabled placeholder
 INSERT INTO app_user (legacy_id,username,password_hash,firstname,surname,initials,letter_name,level_id,agency_id) VALUES
   (2,'andrea.monks','!disabled!','Andrea','Monks','AM','Andrea',(SELECT id FROM permission_level WHERE legacy_id=2),(SELECT id FROM agency WHERE legacy_id=1)),
   (3,'jahz.diroy','!disabled!','Jahz','Diroy','JD','Jahz',(SELECT id FROM permission_level WHERE legacy_id=2),(SELECT id FROM agency WHERE legacy_id=1)),
@@ -4956,3 +4928,71 @@ INSERT INTO app_user (legacy_id,username,password_hash,firstname,surname,initial
   (19,'yuzraan.lantra','!disabled!','Yuzraan','Lantra','YL','',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
   (20,'india.beckwith','!disabled!','India','Beckwith','IB','India',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
   (21,'louis.mitchell','!disabled!','Louis','Mitchell','LM','Louis',(SELECT id FROM permission_level WHERE legacy_id=2),(SELECT id FROM agency WHERE legacy_id=1));
+
+-- global_settings (1)
+INSERT INTO global_settings (agency_id,vat_rate,balance_due_weeks_default,report_conf_due_days,report_tickets_due_days,receipt_wording_atol,receipt_wording_abta,invoice_wording_atol) VALUES
+  (NULL,5.0,52,14,14,'This document is a receipt issued for your financial protection. It is not a confirmation invoice or a ticket. These will be given to you as they are received from the A.T.O.L. Holder. Full details of your booking will be shown on your ticket and your booking is subject to the terms and conditions of the carrying Airline(s). Monies are taken for and on behalf of the A.T.O.L. Holder(s).','','Your Financial Protection:
+All monies paid by you for the air holiday package/flights shown are ATOL protected by the Civil Aviation Authority.
+Our ATOL number is ATOL1122. For more information see our booking terms and conditions.');
+
+-- letterhead (9)
+INSERT INTO letterhead (legacy_id,title,style,top_margin) VALUES
+  (1,'Enquiry Quick Letter','Standard',0),
+  (2,'Enquiry Detailed Letter','Standard',0),
+  (3,'Receipt','Logo-Left',0),
+  (4,'Remittance1','Logo-Left',0),
+  (5,'Remittance 2','Logo-Left',0),
+  (6,'Welcome Home','Standard',0),
+  (7,'Pre Balance Reminder','Standard',0),
+  (8,'Business House Statement','Standard',0),
+  (9,'GDPR Form','Logo-Left',0);
+
+-- letter_template (25) — 7 bodies seeded from docs/document-templates.md; rest title-only
+INSERT INTO letter_template (legacy_id,title,body) VALUES
+  (1,'Confirmation/invoice',NULL),
+  (2,'Credit Note',NULL),
+  (3,'Statement',NULL),
+  (4,'File Front',NULL),
+  (5,'Self Billing Invoice',NULL),
+  (6,'Car Hire Voucher',NULL),
+  (7,'Hotel Voucher',NULL),
+  (8,'TOD',NULL),
+  (9,'Booking Authorisation','This Booking Form is used where the tour operator does not offer one in their brochure. Acting as your agent we have made the following arrangements for you. Please read in addition to the above information. Please note this is not a holiday confirmation or invoice. This form is issued for your confirmation of the travel arrangements we have made for you. Your official Holiday Confirmation and Invoice will be sent as soon as we receive it from your ATOL Holder/Principal with whom you have a contract. Full and final details of your travel arrangements will be confirmed on your operators official Holiday Confirmation and Invoice.'),
+  (10,'Insurance Disclaimer','As a professional travel agent we need to bring to your attention the necessity of taking out comprehensive travel insurance to protect you in respect of the travel arrangements you have booked with us.
+The booking conditions of most tour operators require you to obtain adequate holiday insurance. Such insurance should ensure that you are fully covered against unexpected cancellation charges, medical expenses arising abroad, loss of luggage or money and personal liability claims.
+It is strongly recommended that you accept either the comprehensive travel insurance offered by us or (if applicable) the insurance arrangements described in the tour operators brochure. You are however free to make your own arrangements provided that (in the case of a tour operators package) the resultant policy is equal or better than the cover being offered. If this is the case then we would ask you to sign the bottom of this letter and return it to us immediately.
+I confirm that I have declined to take out the travel insurance cover offered by either the tour operator (if applicable) or the travel agent through whom the above arrangements have been made. I hereby undertake on behalf of myself and all members of my party to arrange travel insurance, which (in the case of a package arrangement) provides comparable cover to that offered in the tour operator''s brochure. Furthermore I agree on behalf of myself and all members of my party that should I fail to arrange such insurance, I shall indemnify the tour operator and the travel agent for any costs that arise which would otherwise have been met had such insurance been taken out.'),
+  (11,'USA Disclaimer','Entry to the United States under the Visa Waiver Programme is subject to a number of strict conditions which include the requirement for you to hold a MACHINE READABLE British Citizen''s Passport and if issued after Dec 2005 it needs to have a DIGITAL photo and for you to be able to answer No to the questions below. These questions are reproduced directly from the ESTA website (https://esta.cbp.dhs.gov) which you will be required to complete 72 hours or earlier, prior to travel. This will then be valid for 2 years. All travellers, irrespective of age, must have their own, individual, machine readable passport, which must be valid for six months after the booked return date.'),
+  (12,'Itinerary',NULL),
+  (13,'Confirmation Overseas',NULL),
+  (14,'Confirmation Overseas Paid',NULL),
+  (15,'Confirmation Uk',NULL),
+  (16,'Confirmation Uk Paid',NULL),
+  (17,'Tickets Ready',NULL),
+  (18,'Tickets Posted',NULL),
+  (19,'Welcome Home','Dear {{customer.firstname}}
+File No {{holiday.file_no}} - Your {{holiday.destination}} travel arrangements
+Welcome Home! All of us would like to thank you for your booking and hope that the arrangements made on your behalf were both successful and enjoyable.
+We are very interested in any comments you might have regarding the arrangements, good or bad, to help us improve the service and products offered.
+We look forward to seeing you again and hope that we may be of assistance to you with your future travel plans.
+Yours sincerely'),
+  (20,'Operator Changed',NULL),
+  (21,'Customer Complaint',NULL),
+  (22,'Cancellation','Dear Sir / Madam
+Re: {{customer.name}} / {{holiday.departure_date}} / {{note}}
+We regret to advise you that the above passengers have today instructed us to cancel the bookings made. Would you please make the necessary arrangements and let us have a cancellation invoice and a cheque for any refund due as soon as possible but in any event no later than fourteen days from the date of this letter.
+Yours faithfully'),
+  (23,'Balance Reminder','Dear {{customer.firstname}}
+File No {{holiday.file_no}} - Your {{holiday.destination}} travel arrangements
+With reference to your forthcoming travel arrangements, may we remind you that the last date for payment of the balance outstanding is as above.
+Please contact us if there are any problems with regard to the amount outstanding as late payment can cause delay in the dispatch of tickets or, in some cases, cancellation of the holiday.
+If payment has already been sent, we apologise for troubling you, but would ask that you contact us in case the payment has gone astray.
+May we take this opportunity of thanking you for booking with us and if we can help in any further way please do get in touch.
+Yours sincerely'),
+  (24,'Final Demand','Dear {{customer.firstname}}
+File No {{holiday.file_no}} - Your {{holiday.destination}} travel arrangements
+With reference to your forthcoming travel arrangements, we are obliged to inform you that the payment for this is still outstanding.
+Please contact us urgently to let us know when we can expect payment or to advise us if there are any problems with regard to the amount outstanding as late payment can cause delay in the despatch of tickets or, in some cases, cancellation of the holiday. If payment is not received by the cancellation date, prior to further cancellation charges starting, then, in accordance with the tour operators booking conditions, we shall be obliged to cancel the holiday which will mean the loss of any amounts previously paid.
+If payment has already been sent, we apologise for troubling you, but would ask that you contact us in case the payment has gone astray.
+Yours sincerely'),
+  (25,'Letterhead',NULL);
