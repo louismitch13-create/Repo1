@@ -143,12 +143,22 @@ CREATE TABLE agency (              -- legacy: agency (agencyid) — tenant/branc
   id            INT AUTO_INCREMENT PRIMARY KEY,
   legacy_id     INT NULL UNIQUE,
   name          VARCHAR(160) NOT NULL,
-  currency_code CHAR(3) NOT NULL DEFAULT 'AED',
+  currency_code CHAR(3) NOT NULL DEFAULT 'AED',   -- legacy: identifier
+  phone VARCHAR(40) NULL, fax VARCHAR(40) NULL, email VARCHAR(160) NULL, website VARCHAR(160) NULL,
   address1      VARCHAR(120) NULL, address2 VARCHAR(120) NULL,
-  town VARCHAR(80) NULL, county VARCHAR(80) NULL, postcode VARCHAR(20) NULL,
-  bonding_no    VARCHAR(60) NULL,
+  town VARCHAR(80) NULL, county VARCHAR(80) NULL, postcode VARCHAR(20) NULL, country VARCHAR(80) NULL,
+  vat_no        VARCHAR(40) NULL,                 -- vatno
+  bonding_no    VARCHAR(60) NULL,                 -- bonding
+  bonding_id    INT NULL,                         -- default bondingid
+  atol_no       VARCHAR(40) NULL, atol_name VARCHAR(120) NULL,
+  text_name     VARCHAR(40) NULL,                 -- SMS sender name (textname)
+  caa_cert_email VARCHAR(160) NULL,
+  receipt_footer TEXT NULL,                       -- receipt T&Cs footer
   -- Sage/MTD reference fields (manual §29 prerequisites):
-  sage_nominal_ref VARCHAR(60) NULL, sage_tax_code VARCHAR(20) NULL,
+  receipt_acc_ref VARCHAR(60) NULL, receipt_nominal_code VARCHAR(30) NULL, receipt_tax_code VARCHAR(20) NULL,
+  payment_nominal_code VARCHAR(30) NULL, payment_tax_code VARCHAR(20) NULL, payment_ins_code VARCHAR(30) NULL,
+  comm_account_ref VARCHAR(60) NULL, comm_sup_nominal VARCHAR(30) NULL, comm_ins_nominal VARCHAR(30) NULL,
+  comm_mup_nominal VARCHAR(30) NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

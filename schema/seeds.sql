@@ -4841,41 +4841,8 @@ INSERT INTO airport (legacy_id,code,name) VALUES
   (3987,'ZYL','SYLHET'),
   (3988,'ZZU','MZUZU');
 
--- agency (2)
-INSERT INTO agency (legacy_id,name,town,postcode) VALUES
-  (2,'Expat Sport Organization and Event Management LLC','.',''),
-  (1,'Expat Sport Tourism FZCO','Cluster F, Jumeirah','');
 
--- permission_level (5)
-INSERT INTO permission_level (legacy_id,name) VALUES
-  (2,'Roaming Admin'),
-  (3,'Local Admin'),
-  (4,'Local User'),
-  (5,'Roaming User'),
-  (6,'Alan Level');
 
--- app_user (20) — password_hash placeholder; set on first login/reset
-INSERT INTO app_user (legacy_id,username,password_hash,firstname,surname) VALUES
-  (10,'nasir.ahmed','!disabled!','Nasir','Ahmed'),
-  (20,'india.beckwith','!disabled!','India','Beckwith'),
-  (3,'jahz.diroy','!disabled!','Jahz','Diroy'),
-  (6,'rukma.fernando','!disabled!','Rukma','Fernando'),
-  (8,'alan.holt','!disabled!','Alan','Holt'),
-  (17,'stuart.kirkham','!disabled!','Stuart','Kirkham'),
-  (19,'yuzraan.lantra','!disabled!','Yuzraan','Lantra'),
-  (7,'paul.mcsorley','!disabled!','Paul','McSorley'),
-  (21,'louis.mitchell','!disabled!','Louis','Mitchell'),
-  (2,'andrea.monks','!disabled!','Andrea','Monks'),
-  (5,'jennifer.rebeiro','!disabled!','Jennifer','Rebeiro'),
-  (14,'Jennifer/Alan','!disabled!','Jennifer/alan','Referral'),
-  (11,'jennifer/james','!disabled!','Jennifer/james','Referral'),
-  (15,'Jennifer/Nasir','!disabled!','Jennifer/nasir','Referral'),
-  (13,'Jennifer/Scott','!disabled!','Jennifer/scott','Referral'),
-  (12,'rukma/nasir','!disabled!','Rukma/nasir','Referral'),
-  (9,'joy.rimando','!disabled!','Joy','Rimando'),
-  (16,'ES Sport','!disabled!','Es','Sport'),
-  (4,'james.walters','!disabled!','James','Walters'),
-  (18,'Rukma/Yuzraan','!disabled!','Rukma','Yuzraan');
 
 -- pay_in_type (12) [from moneyinadd.php__holidayid=19&i_mi=1.html select payintypeid]
 INSERT INTO pay_in_type (legacy_id,name) VALUES
@@ -4936,3 +4903,56 @@ INSERT INTO purchase_type (legacy_id,name) VALUES
 INSERT INTO refund_type (legacy_id,name) VALUES
   (1,'Supplier'),
   (2,'Customer');
+
+-- agency (2) — full company + Sage/MTD fields
+INSERT INTO agency (legacy_id,name,phone,fax,email,website,address1,address2,town,county,postcode,country,vat_no,bonding_no,atol_no,atol_name,text_name,caa_cert_email,receipt_acc_ref,receipt_nominal_code,receipt_tax_code,payment_nominal_code,payment_tax_code,payment_ins_code,comm_account_ref,comm_sup_nominal,comm_ins_nominal,comm_mup_nominal,receipt_footer,currency_code) VALUES
+  (1,'Expat Sport Tourism FZCO','+971 4 435 6612','','info@ES-Sport.ae','www.ES-Sport.ae','T/a Es Sport','1807 Indigo Icon,','Cluster F, Jumeirah','Lake Towers, Dubai','','U A E','100477813800003','','','Es Sport','','','','','','','','','','','','','Terms and Conditions:
+1. Please ensure that all details on the above confirmation are correct. Any changes/ amendments may incur additional charges. 
+2. Please mention our invoice number when remitting the money to the bank account stated below. 
+3. Payments must be received in full. All bank payment, currency exchange control or any charges incurred in connection with any payment are the sole responsibility of, and be borne by, the customer. 
+
+**Cancellation/Amendment charges apply/Full Terms and Conditions available on request**
+
+Bank Details:
+
+Bank Name: Emirates NBD
+Account Name: Expat Sport Tourism FZCO
+AED Account Number: 1015511720301
+AED IBAN Number: AE500260001015511720301
+Swift Code: EBILAEAD
+Address: Dubai, United Arab Emirates
+
+ES Sport is the new trading name of Expat Sport Tourism DMCC, Dubai and Expat Sport Organisation and Event Management LLC,
+Abu Dhabi.','AED'),
+  (2,'Expat Sport Organization and Event Management LLC','','','','','C40-P1-0160 Twofour54','Yas Creative Hub','','Abu Dhabi','.','Uae','','','','','','','','','','','','','','','','','','AED');
+
+-- permission_level (5) — btn1..16 + btn_r + btnholidayids Yes/No matrix
+INSERT INTO permission_level (legacy_id,name,can_customers,can_holidays,can_suppliers_view,can_supplier_payments,can_mailshot,can_bsp,can_refunds,can_daily_reports,can_management_admin,can_business_house,can_branch_reports,can_company_admin,can_suppliers_admin,can_group_reports,can_diary,can_group_mailshot,can_reports_extra,can_reassign_holiday_ids) VALUES
+  (2,'Roaming Admin',1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1),
+  (3,'Local Admin',1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1),
+  (4,'Local User',1,1,1,0,1,1,0,1,0,1,0,0,0,0,1,0,0,0),
+  (5,'Roaming User',1,1,1,0,1,0,0,1,0,1,1,0,0,0,1,0,1,1),
+  (6,'Alan Level',1,1,1,0,1,1,0,1,1,1,1,0,0,1,1,1,1,0);
+
+-- app_user (20) — password disabled; level_id/agency_id via legacy_id
+INSERT INTO app_user (legacy_id,username,password_hash,firstname,surname,initials,letter_name,level_id,agency_id) VALUES
+  (2,'andrea.monks','!disabled!','Andrea','Monks','AM','Andrea',(SELECT id FROM permission_level WHERE legacy_id=2),(SELECT id FROM agency WHERE legacy_id=1)),
+  (3,'jahz.diroy','!disabled!','Jahz','Diroy','JD','Jahz',(SELECT id FROM permission_level WHERE legacy_id=2),(SELECT id FROM agency WHERE legacy_id=1)),
+  (4,'james.walters','!disabled!','James','Walters','','James',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (5,'jennifer.rebeiro','!disabled!','Jennifer','Rebeiro','','Jennifer',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (6,'rukma.fernando','!disabled!','Rukma','Fernando','','Rukma',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (7,'paul.mcsorley','!disabled!','Paul','McSorley','','Paul',(SELECT id FROM permission_level WHERE legacy_id=6),(SELECT id FROM agency WHERE legacy_id=1)),
+  (8,'alan.holt','!disabled!','Alan','Holt','','Alan',(SELECT id FROM permission_level WHERE legacy_id=6),(SELECT id FROM agency WHERE legacy_id=1)),
+  (9,'joy.rimando','!disabled!','Joy','Rimando','','Joy',(SELECT id FROM permission_level WHERE legacy_id=2),(SELECT id FROM agency WHERE legacy_id=1)),
+  (10,'nasir.ahmed','!disabled!','Nasir','Ahmed','','Nasir',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (11,'jennifer/james','!disabled!','Jennifer/james','Referral','','Jennifer',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (12,'rukma/nasir','!disabled!','Rukma/nasir','Referral','','Rukma',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (13,'Jennifer/Scott','!disabled!','Jennifer/scott','Referral','','Jennifer',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (14,'Jennifer/Alan','!disabled!','Jennifer/alan','Referral','','Jennifer',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (15,'Jennifer/Nasir','!disabled!','Jennifer/nasir','Referral','','Jennifer',(SELECT id FROM permission_level WHERE legacy_id=2),(SELECT id FROM agency WHERE legacy_id=1)),
+  (16,'ES Sport','!disabled!','Es','Sport','','',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (17,'stuart.kirkham','!disabled!','Stuart','Kirkham','S','Stuart',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=2)),
+  (18,'Rukma/Yuzraan','!disabled!','Rukma','Yuzraan','RY','',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (19,'yuzraan.lantra','!disabled!','Yuzraan','Lantra','YL','',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (20,'india.beckwith','!disabled!','India','Beckwith','IB','India',(SELECT id FROM permission_level WHERE legacy_id=5),(SELECT id FROM agency WHERE legacy_id=1)),
+  (21,'louis.mitchell','!disabled!','Louis','Mitchell','LM','Louis',(SELECT id FROM permission_level WHERE legacy_id=2),(SELECT id FROM agency WHERE legacy_id=1));

@@ -96,6 +96,18 @@ Levels list columns: **Level No, Level, Edit**. Seen levels: *Roaming Admin, Loc
 
 A level is essentially a **feature‑flag matrix of Yes/No** toggles that map to main‑menu capabilities. The edit form exposes: `level` (name) plus **`btn1 … btn16`**, **`btn_r`**, and **`btnholidayids`** — each a Yes/No select. `btn1…btn16` correspond to the 16 main‑menu functions (see §4); `btnholidayids` gates the `holidayeditids.php` (re‑assign customer/user on a holiday) tool; `btn_r` is a further right (likely "roaming"/reports). **Rebuild as a role→permission map.**
 
+**Confirmed permission matrix (captured):**
+
+| Level (legacy id) | Granted rights |
+|---|---|
+| Roaming Admin (2) | **all 18** (full access) |
+| Local Admin (3) | **all 18** (full access) |
+| Local User (4) | Customers, Holidays, Suppliers View, Diary, Mailshot, BSP, Daily Reports, Business House |
+| Roaming User (5) | Local User set **+** Branch Reports, `btn_r`, Reassign Holiday IDs (no BSP) |
+| Alan Level (6) | Roaming set **+** Group Reports, Group Mailshot, Management Admin (no Company/Suppliers admin, no Supplier Payments/Refunds/Holiday‑IDs) |
+
+The 20 users map to these levels + a home agency (all *Expat Sport Tourism FZCO* except `stuart.kirkham` → *Expat Sport Organization…*). Full seed in `schema/seeds.sql`.
+
 > **Security debt to fix on rebuild:** plain‑text passwords in admin UI; CSRF only on login; a raw **SQL runner** (`bespokequeries.php`, see §5.14); GET‑based state‑changing links (deletes/logoff). Rebuild with hashed passwords, RBAC, CSRF on all mutations, POST/DELETE semantics, parameterised queries.
 
 ---
@@ -269,7 +281,7 @@ Audience‑builder for marketing campaigns. Filters: `reporttypeid`, `startdate,
 Primary keys follow `<entity>id`. Relationships inferred from foreign‑key selects and id params. (Exact column types/nullability require the DB dump — see §13.)
 
 ### 6.1 Core entities
-- **agency** (`agencyid`): name, currency, address, bonding… — tenant scope for most tables.
+- **agency** (`agencyid`): name, currency (`identifier`, AED), phone, fax, email, website, address1/2, town, county, postcode, country, vat_no (`vatno`, e.g. TRN 100477813800003), bonding/bonding_id, atol_no, atol_name, text_name (SMS sender), caa_cert_email, receipt_footer (T&Cs), **Sage/MTD fields**: receipt_acc_ref, receipt_nominal_code, receipt_tax_code, payment_nominal_code, payment_tax_code, payment_ins_code, comm_account_ref, comm_sup_nominal, comm_ins_nominal, comm_mup_nominal — tenant scope for most tables. *(Full field set confirmed from `agencyedit.php`.)*
 - **user** (`userid`): username, passwd(hash), titleid→title, firstname, surname, initials, lettername, levelid→level, agencyid→agency.
 - **level** (`levelid`): level (name), btn1..btn16, btn_r, btnholidayids (Yes/No capability flags).
 - **customer** (`customerid`): titleid→title, firstname, middlename, surname, companyname, address1/2, town, county, postcode, homephone, mobilephone, workphone, email, mailpost, maile, mailtxt, letterstart, profile, agencyid.
@@ -344,7 +356,7 @@ These populate the `<select>`s throughout and should be seeded in the rebuild.
 ---
 
 ## 8. Documents & printed outputs (PDF unless noted)
-Booking docs (`holidayreports.php`): Confirmation/Invoice, Tax Invoice, Credit Note, Statement, File Front, Hotel Voucher, TOD, Booking Authorisation, Itinerary, Insurance Disclaimer, USA Disclaimer, Confirmation (Overseas/UK Paid), Tickets Ready/Posted, Welcome Home, Operator Changed, Customer Complaint, Cancellation, Balance Reminder, Final Demand, Letterhead. Receipts (`moneyinadd.php`): ATOL / NON‑ATOL receipt. ATOL certificate (`holidayatolcert.php`). Self‑billing commission invoice (`holidaycomm.php`). All prints logged in `printlog` / `transactionlog`. Wording/letterheads come from `globalsettings` + `letterhead`.
+Booking docs (`holidayreports.php`): Confirmation/Invoice, Tax Invoice, Credit Note, Statement, File Front, Hotel Voucher, TOD, Booking Authorisation, Itinerary, Insurance Disclaimer, USA Disclaimer, Confirmation (Overseas/UK Paid), Tickets Ready/Posted, Welcome Home, Operator Changed, Customer Complaint, Cancellation, Balance Reminder, Final Demand, Letterhead. Receipts (`moneyinadd.php`): ATOL / NON‑ATOL receipt. ATOL certificate (`holidayatolcert.php`). Self‑billing commission invoice (`holidaycomm.php`). All prints logged in `printlog` / `transactionlog`. Wording/letterheads come from `globalsettings` + `letterhead`. **The reusable template wording for these documents (letter bodies, disclaimers, T&Cs) is captured in `docs/document-templates.md`** (extracted from sample PDFs; the 25 `letter_template` rows carry titles only, so these are the wording source).
 
 ## 9. Reports catalogue
 See §5.10 (Daily), §5.11 (Branch/Group ~45 financial reports), §5.12 (Business House). Output formats: on‑screen, **PDF**, **XLS/CSV** (TTA Schedule XLS, Statement CSV, Group XLS).

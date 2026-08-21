@@ -9,9 +9,12 @@ user manual. Contains **no vendor code**.
   Every table carries `legacy_id` = the original WizTravel id, so migration is idempotent.
 - `seeds.sql` — live reference/lookup data captured read-only from the System Admin editors and
   `<select>` lists (source, title, holiday types, CRM categories, 248 countries, 412 airlines,
-  ~4,000 airports, payment/payout/VAT/bonding/analysis types, agencies, users, permission levels).
-  User rows seed with a disabled `password_hash` placeholder (`!disabled!`) — set real passwords on
-  first login/reset. **Load after the schema.**
+  ~4,000 airports, payment/payout/VAT/bonding/analysis types). Also includes the **full permission
+  matrix** (5 levels with their `can_*` flags), **20 users** mapped to level + home agency, and both
+  **agencies with complete company + Sage/MTD fields**. User rows seed with a disabled
+  `password_hash` placeholder (`!disabled!`) — set real passwords on first login/reset.
+  Ordering: lookups → agency → permission_level → app_user (FK subqueries resolve by `legacy_id`).
+  **Load after the schema.**
 
 ## Load locally (MySQL 8)
 ```bash

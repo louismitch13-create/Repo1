@@ -1,0 +1,6 @@
+# Never commit captured artifacts that may contain customer PII.
+# Raw sample documents/pages are kept out of version control by design
+# (see docs/document-templates.md — wording is captured sanitized instead).
+*.pdf
+*.har
+captures/
